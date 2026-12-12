@@ -1,8 +1,34 @@
 # Fayetteville Replacement Windows
 
+**Status, December 11, 2026: complete and live.** Chris marked the homepage complete. https://fayettevillereplacementwindows.com/ is indexable. The estimate form delivers to HighLevel and both SMS alerts were confirmed. The tracking number is (472) 248-8038, answered by Voice AI. Search Console is verified and the sitemap shows Success. A real carrier call and its post-call SMS are still untested. The December 10 note below is history.
+
+## Final SEO check, December 11 (Claude)
+
+- Live SEO check: 0 FAIL. The 3 WARNs are expected: the header logo has `alt=""` next to the visible brand name, and the "lazy" warning points at the hero photo, which must load eagerly.
+- Structure: one H1 and 12 H2s (the estimate form plus 11 sections). The four hero badges are styled `<p class="hero-attribute-title">`, not H2s.
+- JSON-LD: HomeAndConstructionBusiness (area served: Fayetteville, NC), three Service nodes (residential, commercial, apartment), FAQPage (7 questions from `faq` in `src/data/site.ts`), and ImageObjects. Open Graph includes `og:image` from the hero photo.
+- URLs: the noindex `src/pages/404.astro` makes unknown paths return 404. http:// 301s to https://. The Cloudflare Redirect Rule "Redirect from WWW to root" 301s www to the apex, preserving the path and query. robots.txt, sitemap.xml and the favicon each return 200.
+- Commits: `f350535` (Open Graph and local-business JSON-LD), `bb1913b` (hero badges, services, FAQ, og:image), `93b8d1b` (404 page).
+- Open content item for Antigravity: the outline's "Window Replacement in Fayetteville" service-area H2 was never built. The other heading differences from `docs/homepage-outline.csv` are deliberate (see the H1 note below). The outline file predates the commercial section.
+
 December 10, 2026. Homepage implemented in Astro and available for local review at [127.0.0.1:4341](http://127.0.0.1:4341/). Chris confirmed the domain purchase in the December 9 queue and provided two logo options. The preview uses blue logo #2 and a navy, sky-blue and cool-white palette for review. The production form and phone are disabled, and the domain has no launch sign-off.
 
 **December 11 standalone move.** The canonical working folder is C:/Users/chris/projects/fayettevillereplacementwindows. Open that folder in each editor and load AGENTS.md. A separate copy draft that appeared at the previous path during the move is preserved in [the draft archive](docs/drafts/site-copy-found-at-old-path-2026-12-11.txt).
+
+## December 11 launch checkpoint
+
+- Website lead form live: a dedicated HighLevel integration named Fayetteville website estimate form has only contacts.write. Cloudflare stores its token as an encrypted production secret. Production first and repeat synthetic estimates returned HTTP 200 and used one contact. The second request updated the lead-details field, preserved both notes, and re-triggered the published website-form alert. Chris confirmed both SMS messages arrived with ZIPs 28301 and 28303. Deployment e96fc805-aecc-4460-8664-80d173e32e70 enabled the public form, verified on the canonical homepage. The synthetic contact is labeled Fayetteville Website QA.
+
+- Voice AI intake recheck: HighLevel had rejected the original over-length agent name, leaving the default greeting and prompt live. Published the shorter agent name **Fayetteville Replacement Windows** on the existing agent ID. Reopened the editor and verified the branded greeting, prompt, three after-call contact update actions (first name, last name, optional email), live-call spam guard, contact-summary notes, dedicated SMS workflow, and existing direct-answer number. The confirmed callback number and project details go in the call summary. The filtered live call log had no calls, so actual contact field updates and SMS receipt remain untested. The separate website estimate form is still disabled.
+
+- Google Search Console domain property `sc-domain:fayettevillereplacementwindows.com` was DNS-verified on the rank-and-rent Google account. Keep the Google TXT record at the apex. `https://fayettevillereplacementwindows.com/sitemap.xml` reports Success, with one discovered page. Google accepted the homepage indexing request and placed it in the priority crawl queue.
+
+- One HighLevel tracking number, **(472) 248-8038**, purchased at $1.15/month plus usage. The phone-system record confirms direct Voice AI routing to Fayetteville agent `6b1c9df42eb92d5464b7d5eb`. Live-call spam detection is enabled. Published post-call alert `17d104b8-1b02-4654-b967-49c29905778a` is attached and uses contact name, caller phone and the Voice AI summary for the internal SMS. A carrier call and actual SMS receipt still need testing.
+- Private GitHub repository `chrispage1983/fayettevillereplacementwindows` builds automatically from `main` on Cloudflare Pages in the Nested Growth account. Production preview [Pages site](https://fayettevillereplacementwindows.pages.dev/) was verified with the correct phone link, four commercial photos and four apartment photos. The initial Pages build used noindex. Initial deployment `f0cacf0f-405a-47e5-b429-f16f0d8dcc10`.
+- Cloudflare free DNS zone has assigned `martin.ns.cloudflare.com` and `sharon.ns.cloudflare.com`. The five email-forwarding MX records and SPF TXT were imported. Chris updated Namecheap. The .com registry and Cloudflare confirmed the new delegation. Pages replaced both parking records, and the apex and www were verified over HTTPS with the apex canonical.
+- Codex project `c0ac92d5-0aa1-4fd5-825b-b4199c1f0e26` is registered as **Fayetteville Replacement Windows** under Projects at `C:/Users/chris/projects/fayettevillereplacementwindows`.
+- Converted three draft project stories into detailed job scopes for public review. The pricing ranges, photos and card titles remain intact. Verify provider-specific promises and install scope before treating inquiries as service commitments.
+- Production deployment `252244bd-6cae-48fe-b0f7-344dfd7e5c95` applied `PUBLIC_SITE_INDEXABLE=true`. The homepage, robots.txt, sitemap.xml and 96 × 96 favicon were verified on the apex. The production estimate form has the HighLevel location and lead-details field IDs. Keep the form disabled while the contacts-write secret and first and repeat SMS delivery tests are pending.
 
 ## Source
 
