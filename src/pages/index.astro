@@ -1,0 +1,365 @@
+---
+import { about, apartments, commercial, faq, heroAttributes, materials, projects, residential, site, steps } from '../data/site';
+import '../styles/home.css';
+
+const canonical = new URL('/', Astro.site);
+const brandMark = '/images/fayetteville-window-logo.webp';
+const formEnabled = import.meta.env.PUBLIC_LEAD_FORM_ENABLED === 'true';
+const indexable = import.meta.env.PUBLIC_SITE_INDEXABLE === 'true';
+const links = [
+  { text: 'Home', href: '/' },
+  { text: 'Services', href: '#residential' },
+  { text: 'Projects & Pricing', href: '#projects' },
+  { text: 'About', href: '#about' },
+  { text: 'Estimate', href: '#quote' },
+];
+const hero = {
+  src: '/images/fayetteville-home-windows.webp',
+  title: 'Windows along the front of a two-story home',
+  alt: 'Two-story house with white-trimmed windows, a covered porch and a broad lawn',
+  credit: 'Pexels',
+};
+const organizationId = new URL('#organization', canonical).href;
+const propertyPhotos = { width: 900, height: 600 };
+const contentImages = [
+  ...[...commercial, ...apartments].map(({ name, photo }) => ({ name, photo, ...propertyPhotos })),
+  ...projects.map(({ title, photo }) => ({ name: title, photo, width: 900, height: 600 })),
+  ...residential.map(({ name, photo }) => ({ name, photo, width: 840, height: 630 })),
+  ...materials.map(({ name, photo }) => ({ name: `${name} window frame`, photo, width: 720, height: 540 })),
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization', '@id': organizationId, name: site.name, url: canonical.href,
+      logo: new URL(brandMark, canonical).href,
+      ...(site.phone ? { telephone: site.phone.href.replace('tel:', '') } : {}),
+    },
+    {
+      '@type': 'Service', '@id': new URL('#window-replacement', canonical).href,
+      name: 'Residential window replacement', serviceType: 'Home window replacement',
+      areaServed: { '@type': 'City', name: 'Fayetteville', containedInPlace: { '@type': 'State', name: 'North Carolina' } },
+      provider: { '@id': organizationId }, url: canonical.href,
+    },
+    {
+      '@type': 'ImageObject', name: hero.title, description: hero.alt,
+      contentUrl: new URL(hero.src, canonical).href, creditText: hero.credit, width: 1920, height: 1280,
+    },
+    ...contentImages.map(({ name, photo, width, height }) => ({
+      '@type': 'ImageObject', name, description: photo.alt,
+      contentUrl: new URL(photo.src, canonical).href, width, height,
+      ...('credit' in photo ? { creditText: photo.credit } : {}),
+    })),
+  ],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.title}</title>
+    <meta name="description" content={site.description} />
+    {!indexable && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+      <div class="shell header-inner">
+        <a class="brand" href="/" aria-label={site.name}>
+          <img class="brand-mark" src={brandMark} width="96" height="132" alt="" />
+          <span><strong>Fayetteville</strong><small>Replacement Windows</small></span>
+        </a>
+        <nav class="primary-nav" aria-label="Main navigation">
+          {links.map((link) => <a href={link.href}>{link.text}</a>)}
+        </nav>
+        <div class="header-actions">
+          <details class="menu">
+            <summary>Menu</summary>
+            <nav aria-label="Mobile navigation">
+              {links.map((link) => <a href={link.href}>{link.text}</a>)}
+            </nav>
+          </details>
+          {site.phone
+            ? <a class="button header-call" href={site.phone.href}>Call {site.phone.label}</a>
+            : <button class="button header-call" type="button" disabled>Call</button>}
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="home-heading">
+        <div class="hero-main">
+          <img class="hero-photo" src={hero.src} srcset="/images/fayetteville-home-windows-960.webp 960w, /images/fayetteville-home-windows.webp 1920w"
+            sizes="100vw" width="1920" height="1280" title={hero.title} alt={hero.alt} fetchpriority="high" />
+          <div class="shell hero-inner">
+            <div class="hero-copy">
+              <p class="location">{site.city}</p>
+              <h1 id="home-heading">Fayetteville Replacement Windows <span class="h1-sep" aria-hidden="true">|</span> <span class="h1-sub">Residential, Commercial &amp; Apartment Window Replacement</span></h1>
+              <p class="hero-intro">{site.intro}</p>
+            </div>
+            <form id="quote" action="/api/lead" method="post" class="quote" aria-labelledby="quote-heading" aria-describedby="quote-status">
+              <h2 id="quote-heading">Request a Window Estimate</h2>
+              <p>Tell us where the windows are and how to reach you.</p>
+              <fieldset disabled={!formEnabled}>
+                <legend class="sr-only">Your contact details</legend>
+                <label class="sr-only" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off" /></label>
+                <label class="full">Name<input name="name" autocomplete="name" maxlength="80" required /></label>
+                <label>Phone number<input type="tel" name="phone" autocomplete="tel" maxlength="40" required /></label>
+                <label>ZIP code<input name="zip" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required /></label>
+                <label class="full">Email <span>(optional)</span><input type="email" name="email" autocomplete="email" maxlength="254" /></label>
+                <button class="button full" type="submit">Request an Estimate <span aria-hidden="true">→</span></button>
+              </fieldset>
+              <p class="form-status" id="quote-status" role="status">{!formEnabled && 'Estimate requests open at launch.'}</p>
+            </form>
+          </div>
+        </div>
+        <div class="hero-attributes">
+          <div class="shell hero-attributes-grid">
+            {heroAttributes.map(({ title, copy, source }) => (
+              <div class="hero-attribute">
+                <h2>{title}</h2>
+                <p>{copy}</p>
+                {source && <a href={source.href}>{source.label}</a>}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section class="section" id="about" aria-labelledby="about-heading">
+        <div class="shell">
+          <h2 id="about-heading">About Fayetteville Replacement Windows</h2>
+          <div class="about-grid">
+            <div class="prose">
+              <h3 class="about-headline">{about.headline}</h3>
+              {about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+            <aside class="estimate-details" aria-labelledby="walkthrough-heading">
+              <h3 id="walkthrough-heading">What to check from quote to walkthrough</h3>
+              <dl>
+                {about.walkthrough.map(([term, description]) => <div><dt>{term}</dt><dd>{description}</dd></div>)}
+              </dl>
+            </aside>
+          </div>
+          <a class="button section-action" href="#quote">Request a Window Estimate</a>
+        </div>
+      </section>
+      <section class="section tinted" id="projects" aria-labelledby="projects-heading">
+        <div class="shell">
+          <h2 id="projects-heading">Window Replacement Projects &amp; Pricing</h2>
+          <p class="section-intro">Compare the scope and typical Fayetteville prices for two bedroom windows, four main-room openings, or a whole-home replacement.</p>
+          <div class="cards projects">
+            {projects.map(({ title, price, copy, pricing, photo }) => (
+              <article class="card project-story">
+                <img src={photo.src} alt={photo.alt} title={photo.alt} width="900" height="600" loading="lazy" />
+                <div class="card-body">
+                  <h3>{title}</h3>
+                  <p class="price">{price} installed</p>
+                  <p>{copy}</p>
+                  <p class="project-price-detail">{pricing}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p class="source-note">Price reference <a href="https://www.fayettevillewindowpros.com/blog/how-much-do-new-windows-cost/">Fayetteville Window Pros’ local guide</a>.</p>
+        </div>
+      </section>
+      <section class="section" id="cost" aria-labelledby="cost-heading">
+        <div class="shell">
+          <h2 id="cost-heading">Window Replacement Costs &amp; Timing</h2>
+          <div class="compare">
+            <article>
+              <h3>What moves the price?</h3>
+              <p>Across Fayetteville, standard residential vinyl windows typically run <strong>$400 to $900 per window installed</strong>, and standard vinyl casements run $500 to $1,100. Multi-family apartment units usually run $450 to $1,000 for standard styles, and commercial glass panels or storefront systems run $600 to $3,000 per panel or $50 to $120 per sq. ft.</p>
+              <p>Custom arch shapes, tempered safety glass near tubs or doors, second-story ladder setups, and rotted wood sills are the main items that move the total. Every quote we write lists the window unit, old-unit removal, exterior capping or trim, caulking, and debris haul-away up front.</p>
+            </article>
+            <article>
+              <h3>When can we plan the work?</h3>
+              <p>Custom replacement windows are built to your exact opening measurements, not pulled off a big-box shelf. ENERGY STAR notes that made-to-order high-performance units usually take 6 to 8 weeks from factory order to delivery, and specialty sizes can take up to 12.</p>
+              <p>Once your order lands at our local warehouse, our three-person crew wraps up most whole-home installs in <strong>one to two days on site</strong>. We also lock in a backup rain date before install week so nobody is left guessing.</p>
+            </article>
+          </div>
+          <p class="source-note">Sources <a href="https://www.fayettevillewindowpros.com/blog/how-much-do-new-windows-cost/">Fayetteville Window Pros</a> and <a href="https://www.energystar.gov/products/res_windows_doors_skylights">ENERGY STAR</a>. Confirm price and lead time for your openings on the written quote.</p>
+          <a class="button section-action" href="#quote">Go to the estimate form</a>
+        </div>
+      </section>
+      <section class="section tinted" id="planning" aria-labelledby="planning-heading">
+        <div class="shell">
+          <h2 id="planning-heading">Check the Frame Before You Order</h2>
+          <p class="section-intro">Fayetteville summers stay humid, and wind-driven rain finds cracked caulk fast. Before we talk colors or grids, our crew lead probes your wood sills, checks exterior brickmould, and tests every opening for squareness so we quote the right install method the first time.</p>
+          <div class="compare">
+            <article>
+              <h3>Keep a sound frame (pocket insert)</h3>
+              <p>If your existing jambs and sill are dry, solid, and square, we slide a custom-sized pocket insert right inside the old frame. We shim it level, fill the perimeter gap with low-expansion window foam, and wrap exterior wood trim in aluminum capping when needed.</p>
+              <p>Pocket inserts keep your original interior wood casing intact, cut install time in half, and save you from extra carpentry or repainting bills. During measurement, we also show you the exact visible glass area you keep so there are no surprises on install day.</p>
+            </article>
+            <article>
+              <h3>Open up a damaged frame (full-frame)</h3>
+              <p>If a sill feels spongy, paint is bubbling below the apron, or water stains show on the drywall, covering it with an insert only traps rot inside your wall. In those openings, we strip the old frame down to bare framing studs so we can fix the real source of the leak.</p>
+              <p>Our crew replaces any soft sill or framing lumber, installs a sloped sill pan and fresh flashing tape, insulates the full rough opening around the new unit, and sets new interior and exterior trim. Whenever we spot hidden damage after removal, we stop, send you a photo, and price the wood repair on its own line.</p>
+            </article>
+          </div>
+          <p class="source-note">Own a Fayetteville home built before 1978? Tell us at your walkthrough so our crew plans lead-safe work around painted frames. <a href="https://www.epa.gov/lead/renovation-repair-and-painting-rrp-program-consumers">Read the EPA’s guidance for homeowners.</a></p>
+        </div>
+      </section>
+      <section class="section" id="residential" aria-labelledby="residential-heading">
+        <div class="shell">
+          <h2 id="residential-heading">Residential Window Replacement</h2>
+          <p class="section-intro">The right window style changes how a room feels every day, from catching a spring cross-breeze to keeping your AC from running nonstop. Compare our four core residential window styles and typical Fayetteville installed pricing below.</p>
+          <div class="cards services">
+            {residential.map(({ name, price, description, detail, photo }) => (
+              <article class="card">
+                <img src={photo.src} alt={photo.alt} title={name} width="840" height="630" loading="lazy" />
+                <div class="card-body"><h3>{name}</h3><p class="price">{price}</p><p>{description}</p><p>{detail}</p></div>
+              </article>
+            ))}
+          </div>
+          <a class="button section-action" href="#quote">Go to the estimate form</a>
+          <details class="photo-credits">
+            <summary>Photo credits</summary>
+            <ul>
+              <li><a href="https://commons.wikimedia.org/wiki/File:Double_hung_window.jpeg">Double-hung window by Tucker T</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</li>
+              <li><a href="https://commons.wikimedia.org/wiki/File:Open_window_Harlow_Museum_%26_Walled_Gardens,_Essex_01_darker.jpg">Open casement by Acabashi</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+              <li><a href="https://commons.wikimedia.org/wiki/File:%E7%AA%93%E3%81%A8%E3%83%99%E3%83%B3%E3%83%81_(2885923411).jpg">Sliding window by minato kaidou</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.</li>
+              <li><a href="https://commons.wikimedia.org/wiki/File:Picture_Window_with_Grilles_02.jpg">Picture window by Stilfehler</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+            </ul>
+            <p>Photos were cropped and resized. Each image retains its linked license.</p>
+          </details>
+        </div>
+      </section>
+      <section class="section tinted" id="commercial" aria-labelledby="commercial-heading">
+        <div class="shell">
+          <h2 id="commercial-heading">Commercial Window Replacement &amp; Installation</h2>
+          <p class="section-intro">Compare the most common commercial window replacement and commercial window installation jobs we scope for Fayetteville offices, retail storefronts, and local businesses, along with typical installed pricing.</p>
+          <div class="cards property-services">
+            {commercial.map(({ name, price, description, photo }) => (
+              <article class="card">
+                <img src={photo.src} alt={photo.alt} title={name} {...propertyPhotos} loading="lazy" />
+                <div class="card-body"><h3>{name}</h3><p class="price">{price}</p><p>{description}</p></div>
+              </article>
+            ))}
+          </div>
+          <p class="source-note">Upper-story lift equipment ($200 to $500+ per day) and after-hours scheduling can affect commercial totals. In North Carolina, commercial projects over $40,000 require a licensed General Contractor, so we confirm your exact scope during the walkthrough.</p>
+          <a class="button section-action" href="#quote">Request a commercial quote</a>
+        </div>
+      </section>
+      <section class="section" id="rental-properties" aria-labelledby="rental-heading">
+        <div class="shell">
+          <h2 id="rental-heading">Apartment Window Replacement</h2>
+          <p class="section-intro">See the four main types of apartment window replacements we install for Fayetteville landlords and property managers, with typical installed pricing per opening.</p>
+          <div class="cards property-services">
+            {apartments.map(({ name, price, description, photo }) => (
+              <article class="card">
+                <img src={photo.src} alt={photo.alt} title={name} {...propertyPhotos} loading="lazy" />
+                <div class="card-body"><h3>{name}</h3><p class="price">{price}</p><p>{description}</p></div>
+              </article>
+            ))}
+          </div>
+          <p class="source-note">Multi-unit orders grouped by building side or lease turnover cycle often qualify for lower per-window labor rates. We favor inside pocket retrofits whenever frames are solid to keep exterior disruption and tenant downtime low.</p>
+        </div>
+      </section>
+      <section class="section tinted" id="materials" aria-labelledby="materials-heading">
+        <div class="shell">
+          <h2 id="materials-heading">Window Frames &amp; Glass</h2>
+          <p class="section-intro">Your frame holds its shape through North Carolina heat swings, while the glass does the heavy lifting on indoor comfort. We always quote different frame materials with the exact same glass package so you see a fair side-by-side price.</p>
+          <div class="cards projects material-cards">
+            {materials.map(({ name, price, copy, photo }) => (
+              <article class="card">
+                <img src={photo.src} alt={photo.alt} title={`${name} frame detail`} width="720" height="540" loading="lazy" />
+                <div class="card-body"><h3>{name} Windows</h3><p class="price">{price} per window installed</p><p>{copy}</p></div>
+              </article>
+            ))}
+          </div>
+          <p class="source-note">Compare the <a href="https://www.fayettevillewindowpros.com/blog/how-much-do-new-windows-cost/">Fayetteville price ranges</a> and <a href="https://www.energystar.gov/products/res_windows_doors_skylights">ENERGY STAR buying guide</a>.</p>
+        </div>
+      </section>
+      <section class="section" id="energy-savings" aria-labelledby="energy-heading">
+        <div class="shell">
+          <h2 id="energy-heading">How Much Can New Windows Save on Heating &amp; Electric Bills?</h2>
+          <p class="section-intro">According to the U.S. Department of Energy, heat gain and heat loss through windows drive <strong>25% to 30% of heating and cooling energy use</strong>. In Fayetteville's humid summers, stopping afternoon sun heat from pouring through old glass takes real strain off your air conditioner and electric bill.</p>
+          <div class="compare">
+            <article>
+              <h3>Home heating and electric savings</h3>
+              <p>Replacing old single-pane windows with ENERGY STAR certified double-pane low-E units cuts household energy bills by an average of <strong>up to 13%</strong>. Across a 10- to 15-window Fayetteville home, that typically adds up to <strong>$300 to $780 per year</strong> depending on home size and local electric rates.</p>
+              <p>We will also be straight with you if your home already has older clear double-pane windows. ENERGY STAR estimates smaller bill savings of around <strong>$50 to $100 per year</strong> in that case, so the biggest gains are cooler sunny rooms, quieter interiors, and fixing foggy seals or sticking sashes.</p>
+            </article>
+            <article>
+              <h3>Commercial and business utility savings</h3>
+              <p>Research from the U.S. Department of Energy and Lawrence Berkeley National Lab shows standard commercial window upgrades typically cut overall building energy use by <strong>4% to 6%</strong>. In older offices or street-facing buildings with large glass walls and leaky frames, HVAC and energy savings can climb <strong>up to 26% to 28%</strong>.</p>
+              <p>Blocking summer solar heat also cuts down screen glare at desks and keeps lobbies steady without pushing commercial rooftop AC units to run nonstop in July and August.</p>
+            </article>
+          </div>
+          <div class="glass-note">
+            <h3>What to ask about low-E glass</h3>
+            <p>Fayetteville gets hot, humid afternoons and crisp winter mornings, and old clear glass lets comfort slip right out. We install double-pane low-E glass with argon fill and hand you the NFRC sticker for your exact window so you can see its U-factor (insulation) and solar heat gain rating (how much summer sun heat it blocks).</p>
+          </div>
+          <p class="source-note">Sources <a href="https://www.energy.gov/energysaver/update-or-replace-windows">U.S. Department of Energy</a> and <a href="https://www.energystar.gov/products/res_windows_doors_skylights">ENERGY STAR</a>. Actual savings depend on your existing glass, HVAC system, and local utility rates.</p>
+        </div>
+      </section>
+      <section class="section tinted" id="process" aria-labelledby="process-heading">
+        <div class="shell">
+          <h2 id="process-heading">How We Plan Your Window Replacement</h2>
+          <h3 class="sr-only">From estimate to walkthrough</h3>
+          <ol class="steps">
+            {steps.map(([title, copy]) => <li><h4>{title}</h4><p>{copy}</p></li>)}
+          </ol>
+        </div>
+      </section>
+      <section class="section" id="faq" aria-labelledby="faq-heading">
+        <div class="shell faq-layout">
+          <h2 id="faq-heading">Window Replacement FAQs</h2>
+          <div class="faq-list">
+            {faq.map(([question, answer]) => (
+              <details><summary>{question}</summary><p>{answer}</p></details>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="shell footer-inner">
+        <div class="footer-brand">
+          <img class="brand-mark" src={brandMark} width="96" height="132" alt="" loading="lazy" />
+          <p>{site.name} · {site.city}</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <a href="#residential">Services</a><a href="#projects">Projects &amp; Pricing</a><a href="#about">About</a><a href="#quote">Estimate ↑</a>
+        </nav>
+      </div>
+    </footer>
+    <script>
+      const form = document.querySelector<HTMLFormElement>('#quote');
+      const status = document.querySelector<HTMLElement>('#quote-status');
+      const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+      if (form && status && button) {
+        form.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          if (button.disabled || !form.reportValidity()) return;
+          button.disabled = true;
+          status.textContent = 'Sending your request…';
+          try {
+            const response = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+            const result = await response.json();
+            if (!response.ok || result.ok !== true) {
+              status.textContent = result.error || 'Could not send your request. Please try again.';
+              return;
+            }
+            form.reset();
+            status.textContent = 'Your window estimate request was sent.';
+          } catch {
+            status.textContent = 'Could not send your request. Please try again.';
+          } finally {
+            button.disabled = false;
+          }
+        });
+      }
+
+      document.querySelectorAll('.menu nav a').forEach((link) => {
+        link.addEventListener('click', () => link.closest('details')?.removeAttribute('open'));
+      });
+    </script>
+  </body>
+</html>

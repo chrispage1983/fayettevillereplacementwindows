@@ -1,0 +1,17 @@
+Order,Level,Heading,Intent,Buyer question,Evidence,Component,Status
+1,H1,Fayetteville Replacement Windows for Homes & Businesses,window replacement fayetteville nc,Can I get an estimate?,December 8 Keyword Planner main term,House photo and estimate form,Implemented and checked in preview
+2,H2,Window Replacement for Existing Buildings,window replacement estimate,What can I ask about?,Fayetteville intake and quote scope,Short company introduction and quote details,Implemented and checked in preview
+3,H2,Window Replacement Projects & Pricing,replacement window cost,What might one room or a whole house cost?,Local published standard vinyl range,Three project photos,Implemented and checked in preview
+4,H2,Check the Frame Before You Order,insert and full-frame replacement,Can the current frame stay?,Frame condition and EPA pre-1978 guidance,Buyer planning panel,Implemented and checked in preview
+5,H2,Residential Window Replacement,home window installation,What works in this room?,Style terms pending local measurement,Service cards,Implemented and checked in preview
+6,H3,Double-Hung Windows,double hung replacement windows,Which parts open?,Two movable sashes,Service card,Implemented and checked in preview
+7,H3,Casement Windows,casement replacement windows,What opens over a counter?,Crank and swing clearance,Service card,Implemented and checked in preview
+8,H3,Sliding Windows,sliding replacement windows,What works in a wide opening?,Side-to-side travel,Service card,Implemented and checked in preview
+9,H3,Picture Windows,picture window replacement,How can I keep the view?,Fixed glass and adjacent ventilation,Service card,Implemented and checked in preview
+10,H2,Window Frames & Glass,vinyl and fiberglass replacement windows,What am I paying for?,North Carolina prices and ENERGY STAR buying guide,Materials and glass comparison,Implemented and checked in preview
+11,H2,Apartment Window Replacement,apartment window replacement,How can occupied units be scoped?,Fayetteville city band 10 to 100; planning by unit,Compact property section,Implemented and checked in preview
+12,H2,How We Plan Your Window Replacement,window replacement estimate,What happens from quote to walkthrough?,Count; measure; order; inspect,Four steps,Implemented and checked in preview
+13,H2,Window Replacement Costs & Timing,window installation cost,What changes the bill and schedule?,Local benchmarks; order time vs crew time,Cost and timing,Implemented and checked in preview
+14,H2,Window Replacement in Fayetteville,window installers Fayetteville NC,What areas does this cover?,Fayetteville city; ZIP checks for other addresses,Service area,Implemented and checked in preview
+15,H2,Window Replacement FAQs,replacement window questions,What should I ask before ordering?,Repair triage and quote details,Accordion,Implemented and checked in preview
+16,H2,About Fayetteville Replacement Windows,window replacement Fayetteville NC,Why choose us for a small or phased project?,December 11 interview; staffing and installer commitments pending,Company approach and closing estimate link,Implemented and checked in preview
