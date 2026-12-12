@@ -43,6 +43,24 @@ const schema = {
       provider: { '@id': organizationId }, url: canonical.href,
     },
     {
+      '@type': 'Service', '@id': new URL('#commercial', canonical).href,
+      name: 'Commercial window replacement and installation', serviceType: 'Commercial window replacement',
+      areaServed: { '@type': 'City', name: 'Fayetteville', containedInPlace: { '@type': 'State', name: 'North Carolina' } },
+      provider: { '@id': organizationId }, url: canonical.href,
+    },
+    {
+      '@type': 'Service', '@id': new URL('#rental-properties', canonical).href,
+      name: 'Apartment window replacement', serviceType: 'Apartment window replacement',
+      areaServed: { '@type': 'City', name: 'Fayetteville', containedInPlace: { '@type': 'State', name: 'North Carolina' } },
+      provider: { '@id': organizationId }, url: canonical.href,
+    },
+    {
+      '@type': 'FAQPage', '@id': new URL('#faq', canonical).href,
+      mainEntity: faq.map(([question, answer]) => ({
+        '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer },
+      })),
+    },
+    {
       '@type': 'ImageObject', name: hero.title, description: hero.alt,
       contentUrl: new URL(hero.src, canonical).href, creditText: hero.credit, width: 1920, height: 1280,
     },
@@ -67,6 +85,8 @@ const schema = {
     <meta property="og:title" content={site.title} />
     <meta property="og:description" content={site.description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(hero.src, canonical).href} />
+    <meta property="og:image:alt" content={hero.alt} />
     <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96" />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
@@ -125,7 +145,7 @@ const schema = {
           <div class="shell hero-attributes-grid">
             {heroAttributes.map(({ title, copy, source }) => (
               <div class="hero-attribute">
-                <h2>{title}</h2>
+                <p class="hero-attribute-title">{title}</p>
                 <p>{copy}</p>
                 {source && <a href={source.href}>{source.label}</a>}
               </div>

@@ -64,7 +64,7 @@ h3 { font-size: 1.55rem; line-height: 1.15; }
 .hero-attribute { padding: 1.45rem 1.2rem; border-right: 1px solid var(--line); }
 .hero-attribute:first-child { padding-inline-start: 0; }
 .hero-attribute:last-child { border-right: 0; }
-.hero-attribute h2 { font-size: clamp(1.24rem, 1.7vw, 1.65rem); line-height: 1.13; letter-spacing: -.025em; text-wrap: initial; }
+.hero-attribute .hero-attribute-title { margin-top: 0; font-family: var(--heading); font-weight: 400; font-size: clamp(1.24rem, 1.7vw, 1.65rem); line-height: 1.13; letter-spacing: -.025em; color: inherit; }
 .hero-attribute p { margin-top: .55rem; font-size: .88rem; line-height: 1.5; color: var(--muted); }
 .hero-attribute a { display: inline-block; margin-top: .4rem; font-size: .78rem; color: var(--blue); text-underline-offset: .16em; }
 .quote { color: var(--ink); background: var(--paper); border-top: 5px solid var(--accent); border-radius: 9px; padding: clamp(1.1rem, 3.1vw, 2.2rem); box-shadow: 0 20px 50px #08163080; }
