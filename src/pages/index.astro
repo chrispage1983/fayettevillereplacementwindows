@@ -31,8 +31,9 @@ const schema = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'Organization', '@id': organizationId, name: site.name, url: canonical.href,
+      '@type': 'HomeAndConstructionBusiness', '@id': organizationId, name: site.name, url: canonical.href,
       logo: new URL(brandMark, canonical).href,
+      areaServed: { '@type': 'City', name: 'Fayetteville', containedInPlace: { '@type': 'State', name: 'North Carolina' } },
       ...(site.phone ? { telephone: site.phone.href.replace('tel:', '') } : {}),
     },
     {
@@ -62,6 +63,10 @@ const schema = {
     <meta name="description" content={site.description} />
     {!indexable && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={site.title} />
+    <meta property="og:description" content={site.description} />
+    <meta property="og:url" content={canonical} />
     <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96" />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
