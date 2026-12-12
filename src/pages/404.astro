@@ -1,0 +1,36 @@
+---
+const name = 'Fayetteville Replacement Windows';
+const phone = { label: '(472) 248-8038', href: 'tel:+14722488038' };
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found | {name}</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96" />
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #102348; color: #ffffff; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+      main { width: min(560px, calc(100% - 3rem)); padding: 3rem 0; text-align: center; }
+      .brand { color: #8bd5ff; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; font-size: .85rem; }
+      h1 { margin: 1.25rem 0 .75rem; font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.05; }
+      p { margin: 0 0 2rem; line-height: 1.6; opacity: .85; }
+      .actions { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; }
+      .actions a { display: inline-flex; min-height: 46px; align-items: center; padding: 0 1.2rem; border-radius: 6px; font-weight: 700; text-decoration: none; border: 1px solid #8bd5ff; }
+      .primary { background: #8bd5ff; color: #102348; }
+      .secondary { color: #ffffff; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="brand" href="/">{name}</a>
+      <h1>Page not found</h1>
+      <p>The page you were looking for isn't here. It may have moved, or the link may be mistyped.</p>
+      <div class="actions">
+        <a class="primary" href="/">Go to the homepage</a>
+        <a class="secondary" href={phone.href}>Call {phone.label}</a>
+      </div>
+    </main>
+  </body>
+</html>
